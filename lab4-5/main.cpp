@@ -9,8 +9,8 @@ private:
     int pins;
     double voltage;
 
-public:
 
+    public:
     Chip() : name("Unknown"), pins(0), voltage(0.0) {}
 
     Chip(string n, int p, double v) {
@@ -38,8 +38,8 @@ public:
     }
 
     void setData(string n, int p, double v) {
-        if (p <= 0 || v <= 0) {
-            cerr << "Invalid chip data\n";
+        if (n.empty() || p <= 0 || v <= 0) {
+            cerr << "❌ Invalid chip data (порожня назва або некоректні значення)\n";
             name = "Unknown";
             pins = 0;
             voltage = 0.0;
@@ -47,9 +47,7 @@ public:
             name = n;
             pins = p;
             voltage = v;
-        }
-    }
-
+        }    }
 
     string getName() const { return name; }
     int getPins() const { return pins; }
@@ -90,7 +88,6 @@ int main() {
         cin >> voltage;
         cin.ignore();
 
-       
         chips.emplace_back(name, pins, voltage);
     }
 
